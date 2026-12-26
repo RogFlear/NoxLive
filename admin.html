@@ -2,262 +2,232 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOX LIVE | Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avengers Secret Wars - Admin</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    background:#100b0b;
+    color:white;
+    font-family:Arial,sans-serif;
+    padding:20px;
 }
-
-body {
-  background: #080a14;
-  color: white;
-  min-height: 100vh;
-  padding: 20px;
+.container{max-width:750px;margin:30px auto}
+h1{text-align:center;color:#ffb347;margin-bottom:10px}
+.subtitle{text-align:center;color:#aaa;margin-bottom:25px}
+.card{
+    background:#211717;
+    border:1px solid #70452c;
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:20px;
 }
-
-.container {
-  max-width: 850px;
-  margin: auto;
+h2{color:#ffb347;margin-bottom:18px;font-size:19px}
+label{display:block;margin:14px 0 7px}
+input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #805334;
+    background:#120e0e;
+    color:white;
+    font-size:15px;
 }
-
-header {
-  padding: 25px 0;
-  border-bottom: 1px solid #292d45;
-  margin-bottom: 25px;
+button{
+    border:none;
+    padding:12px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:12px;
+    margin-right:7px;
 }
-
-header h1 {
-  color: #a78bfa;
-  font-size: 28px;
-}
-
-header p {
-  color: #888;
-  margin-top: 8px;
-}
-
-.card {
-  background: #15182a;
-  border: 1px solid #292d45;
-  border-radius: 15px;
-  padding: 22px;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #c4b5fd;
-  font-size: 19px;
-  margin-bottom: 18px;
-}
-
-label {
-  display: block;
-  margin: 15px 0 8px;
-  color: #aaa;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  background: #090c18;
-  border: 1px solid #343955;
-  border-radius: 8px;
-  color: white;
-}
-
-button {
-  padding: 13px 18px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 8px 5px 0 0;
-}
-
-.primary {
-  background: #8056e8;
-  color: white;
-}
-
-.danger {
-  background: #d92345;
-  color: white;
-}
-
-.secondary {
-  background: #292d45;
-  color: white;
-}
-
-.status {
-  color: #fbbf24;
-  margin-top: 12px;
-}
-
-.hidden {
-  display: none;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-@media(max-width:500px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
+.primary{background:#e87525;color:white}
+.secondary{background:#42312a;color:white}
+.danger{background:#a92727;color:white}
+.status{color:#ffc27a;margin-top:12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1}
+.note{color:#aaa;font-size:13px;line-height:1.6;margin-top:12px}
+#dashboard{display:none}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<header>
-  <h1>NOX LIVE CONTROL</h1>
-  <p>Avengers: Secret Wars Broadcasting Dashboard</p>
-</header>
+<h1>AVENGERS: SECRET WARS</h1>
+<p class="subtitle">Countdown Administration Panel</p>
 
 <div class="card" id="login">
-  <h2>Administrator Login</h2>
+<h2>Admin Login</h2>
 
-  <label>Username</label>
-  <input id="username" placeholder="Admin username">
+<label>Username</label>
+<input id="username" placeholder="Admin username">
 
-  <label>Password</label>
-  <input id="password" type="password"
-         placeholder="Admin password">
+<label>Password</label>
+<input id="password" type="password" placeholder="Admin password">
 
-  <button class="primary" onclick="login()">
-    LOGIN
-  </button>
+<button class="primary" onclick="login()">Login</button>
+<p class="status" id="loginStatus"></p>
 
-  <p class="status" id="loginMessage"></p>
+<p class="note">Temporary demo login only. Not secure authentication.</p>
 </div>
 
-<div id="dashboard" class="hidden">
+<div id="dashboard">
 
-  <div class="card">
-    <h2>Broadcast Status</h2>
-    <p id="streamStatus">Offline</p>
+<div class="card">
+<h2>Countdown Settings</h2>
 
-    <button class="primary" onclick="broadcast('start')">
-      START STREAM
-    </button>
+<label>Target Date and Time</label>
+<input type="datetime-local" id="targetDate">
 
-    <button class="danger" onclick="broadcast('stop')">
-      STOP STREAM
-    </button>
+<label>Subscriber Count</label>
+<input type="number" id="subscribers" min="0">
 
-    <p class="status" id="streamMessage">
-      Broadcasting service not connected.
-    </p>
-  </div>
+<button class="primary" onclick="saveCountdown()">Save Countdown Settings</button>
+<p class="status" id="countdownStatus"></p>
+</div>
 
-  <div class="card">
-    <h2>Countdown Settings</h2>
+<div class="card">
+<h2>Music Settings</h2>
 
-    <label>Target Date</label>
-    <input type="datetime-local" id="targetDate">
+<div class="row">
+<button class="primary" onclick="setMusic(true)">Music ON</button>
+<button class="secondary" onclick="setMusic(false)">Music OFF</button>
+</div>
 
-    <button class="primary" onclick="saveDate()">
-      SAVE COUNTDOWN DATE
-    </button>
-  </div>
+<p class="status" id="musicStatus"></p>
+</div>
 
-  <div class="card">
-    <h2>Subscriber Counter</h2>
+<div class="card">
+<h2>Broadcast Controls</h2>
 
-    <input type="number" id="subscribers"
-           min="0" value="30">
+<div class="row">
+<button class="primary" onclick="broadcast(true)">Start Broadcast</button>
+<button class="danger" onclick="broadcast(false)">Stop Broadcast</button>
+</div>
 
-    <button class="primary" onclick="saveSubs()">
-      SAVE SUBSCRIBERS
-    </button>
-  </div>
+<p class="status" id="broadcastStatus"></p>
+<p class="note">Demo controls only. No real YouTube broadcast is connected.</p>
+</div>
 
-  <div class="card">
-    <h2>Music Settings</h2>
+<div class="card">
+<h2>Wallpaper and Logo</h2>
 
-    <p>Background music: Not connected</p>
+<label>Wallpaper URL</label>
+<input id="wallpaper" placeholder="Wallpaper image URL">
 
-    <button class="secondary" onclick="musicMessage()">
-      MUSIC SETTINGS
-    </button>
-  </div>
+<label>Logo URL</label>
+<input id="logo" placeholder="Logo image URL">
 
-  <div class="card">
-    <h2>Website Preview</h2>
+<button class="primary" onclick="saveArtwork()">Save Artwork Settings</button>
+<p class="status" id="artworkStatus"></p>
+</div>
 
-    <button class="primary"
-      onclick="window.open('./index.html','_blank')">
-      OPEN LIVESTREAM DESIGN
-    </button>
-  </div>
-
-  <button class="danger" onclick="logout()">
-    LOGOUT
-  </button>
-
+<div class="card">
+<h2>Admin Account</h2>
+<button class="danger" onclick="logout()">Logout</button>
 </div>
 
 </div>
+</div>
+
+<script src="settings.js"></script>
 
 <script>
+const DEMO_USERNAME = "admin";
+const DEMO_PASSWORD = "change-this-demo-password";
 
-// Temporary demonstration login.
-// Real server-side authentication will be added later.
+function login(){
+    const user=document.getElementById("username").value;
+    const pass=document.getElementById("password").value;
 
-function login() {
-  document.getElementById("loginMessage").textContent =
-    "Authentication backend is not configured yet.";
+    if(user===DEMO_USERNAME && pass===DEMO_PASSWORD){
+        sessionStorage.setItem("adminLoggedIn","true");
+        showDashboard();
+    }else{
+        document.getElementById("loginStatus").textContent=
+        "Incorrect demo username or password.";
+    }
 }
 
-function broadcast(action) {
-  document.getElementById("streamMessage").textContent =
-    "Cloud broadcasting backend is not connected yet.";
+function showDashboard(){
+    document.getElementById("login").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+    loadSettings();
 }
 
-function saveDate() {
-  const date = document.getElementById("targetDate").value;
-
-  if (!date) return alert("Select a date first!");
-
-  localStorage.setItem("avengersTargetDate", date);
-  alert("Countdown date saved on this browser!");
+function logout(){
+    sessionStorage.removeItem("adminLoggedIn");
+    location.reload();
 }
 
-function saveSubs() {
-  const value = document.getElementById("subscribers").value;
+function loadSettings(){
+    const settings=getSettings();
 
-  localStorage.setItem("avengersSubscribers", value);
-  alert("Subscriber count saved on this browser!");
+    document.getElementById("targetDate").value=
+    settings.targetDate||"2027-12-17T00:00";
+
+    document.getElementById("subscribers").value=
+    settings.subscribers??30;
+
+    document.getElementById("wallpaper").value=
+    settings.wallpaper||"";
+
+    document.getElementById("logo").value=
+    settings.logo||"";
 }
 
-function musicMessage() {
-  alert("Music integration will be added later.");
+function saveCountdown(){
+    const settings=getSettings();
+
+    settings.targetDate=document.getElementById("targetDate").value;
+    settings.subscribers=Number(document.getElementById("subscribers").value);
+
+    saveSettings(settings);
+
+    document.getElementById("countdownStatus").textContent=
+    "Settings saved in this browser.";
 }
 
-function logout() {
-  location.reload();
+function setMusic(enabled){
+    const settings=getSettings();
+    settings.musicEnabled=enabled;
+    saveSettings(settings);
+
+    document.getElementById("musicStatus").textContent=
+    enabled?"Music enabled.":"Music disabled.";
 }
 
-document.getElementById("targetDate").value =
-  localStorage.getItem("avengersTargetDate") ||
-  "2027-12-17T00:00";
+function broadcast(start){
+    const settings=getSettings();
+    settings.broadcastStatus=start;
+    saveSettings(settings);
 
-document.getElementById("subscribers").value =
-  localStorage.getItem("avengersSubscribers") || 30;
+    document.getElementById("broadcastStatus").textContent=
+    start
+    ?"Demo status: Broadcast ON. No YouTube stream has started."
+    :"Demo status: Broadcast OFF. No YouTube stream was connected.";
+}
 
+function saveArtwork(){
+    const settings=getSettings();
+
+    settings.wallpaper=document.getElementById("wallpaper").value;
+    settings.logo=document.getElementById("logo").value;
+
+    saveSettings(settings);
+
+    document.getElementById("artworkStatus").textContent=
+    "Artwork settings saved in this browser.";
+}
+
+if(sessionStorage.getItem("adminLoggedIn")==="true"){
+    showDashboard();
+}
 </script>
 
 </body>
-</html>
+</html> 
