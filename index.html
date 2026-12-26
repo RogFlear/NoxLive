@@ -2,326 +2,294 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOX LIVE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avengers Secret Wars Countdown</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
 body {
-  min-height: 100vh;
-  background: linear-gradient(135deg,#080b20,#171044,#080b20);
+  background: #080504;
   color: white;
-  padding: 20px;
+  font-family: 'Orbitron', sans-serif;
 }
 
-header {
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,.18),
+      rgba(0,0,0,.48)
+    ),
+    url("wallpaper.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.top {
+  position: absolute;
+  top: 25px;
+  left: 4%;
+  right: 4%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 0 25px;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  color: #a78bfa;
-  letter-spacing: 2px;
-}
-
-.badge {
-  background: #e11d48;
-  padding: 8px 13px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.container {
-  max-width: 950px;
-  margin: auto;
-}
-
-.card {
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 20px;
-  padding: 22px;
-  margin-bottom: 20px;
-  backdrop-filter: blur(15px);
-}
-
-h2 {
-  color: #c4b5fd;
-  margin-bottom: 18px;
-}
-
-.preview {
-  min-height: 300px;
-  border-radius: 16px;
-  background: linear-gradient(135deg,#180d39,#31146b,#080b20);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  padding: 20px;
 }
 
 .live {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  background: red;
-  padding: 7px 12px;
-  border-radius: 15px;
-  font-size: 12px;
+  background: #d71920;
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 0 18px #ff2525;
 }
 
-.preview h1 {
-  font-size: 35px;
+.dot {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: .3; }
+}
+
+.subscribers {
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 2px 8px black;
+}
+
+.subscribers strong {
+  display: block;
+  font-size: 24px;
+}
+
+.countdown-area {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  text-align: center;
+  padding: 15px 5px;
+  background: rgba(0,0,0,.28);
+  backdrop-filter: blur(2px);
+  border-top: 1px solid rgba(255,180,100,.3);
+  border-bottom: 1px solid rgba(255,180,100,.3);
+}
+
+.heading {
+  color: #fff0d5;
+  font-size: clamp(11px, 2vw, 19px);
+  letter-spacing: 5px;
+  font-weight: bold;
+  text-shadow: 0 0 15px #ff4b15;
   margin-bottom: 25px;
 }
 
 .timer {
-  font-size: clamp(25px,6vw,43px);
-  letter-spacing: 3px;
-  font-weight: bold;
-  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(3px, 1.7vw, 20px);
 }
 
-.subscribers {
+.unit {
+  min-width: 0;
+}
+
+.number {
+  font-size: clamp(19px, 5.3vw, 58px);
+  font-weight: 400;
+  color: #fff;
+  text-shadow:
+    0 0 12px rgba(255,180,110,.5),
+    0 3px 5px black;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: clamp(6px, 1vw, 11px);
+  letter-spacing: clamp(1px, .4vw, 4px);
+  color: #f5c9a5;
+  margin-top: 15px;
+}
+
+.colon {
+  font-size: clamp(15px, 3vw, 30px);
+  color: #e9a66d;
+}
+
+.bottom {
   position: absolute;
-  right: 15px;
-  top: 15px;
-  font-size: 13px;
-}
-
-label {
-  display: block;
-  margin: 15px 0 8px;
-  color: #c4b5fd;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #51417e;
-  background: #111027;
-  color: white;
-  outline: none;
-}
-
-button {
-  padding: 14px 20px;
-  border: none;
-  border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 15px;
-}
-
-.start {
-  background: #8b5cf6;
-  color: white;
-}
-
-.stop {
-  background: #e11d48;
-  color: white;
-  margin-left: 8px;
-}
-
-.secondary {
-  background: #282044;
-  color: white;
-}
-
-.status {
-  color: #fbbf24;
-  margin-top: 15px;
-}
-
-footer {
+  bottom: 20px;
   text-align: center;
-  color: #888;
-  padding: 25px;
-  font-size: 12px;
+  width: 100%;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: white;
+  text-shadow: 0 2px 8px black;
 }
 
-@media(max-width:500px) {
-  body { padding: 12px; }
-  .preview { min-height: 260px; }
+@media(max-width:400px) {
+  .timer {
+    gap: 3px;
+  }
+
+  .heading {
+    letter-spacing: 2px;
+  }
+
+  .label {
+    letter-spacing: 0;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="screen">
 
-<header>
-  <div class="logo">NOX LIVE</div>
-  <div class="badge" id="liveBadge">● OFFLINE</div>
-</header>
+  <div class="top">
 
-<div class="card">
-  <h2>Stream Preview</h2>
-
-  <div class="preview" id="preview">
-    <div class="live" id="previewLive">● OFFLINE</div>
+    <div class="live">
+      <span class="dot">●</span> LIVE 24/7
+    </div>
 
     <div class="subscribers">
-      <span id="previewSubs">30</span><br>
+      <strong id="subs">30</strong>
       SUBSCRIBERS
     </div>
 
-    <h1 id="previewTitle">NOX LIVE</h1>
+  </div>
 
-    <div class="timer" id="timer">
-      00 : 00 : 00
+  <div class="countdown-area">
+
+    <div class="heading">
+      COUNTDOWN TO THE MULTIVERSE
     </div>
 
-    <p id="previewText">STREAM STARTING SOON</p>
+    <div class="timer">
+
+      <div class="unit">
+        <div class="number" id="months">00</div>
+        <div class="label">MONTHS</div>
+      </div>
+
+      <div class="colon">:</div>
+
+      <div class="unit">
+        <div class="number" id="days">00</div>
+        <div class="label">DAYS</div>
+      </div>
+
+      <div class="colon">:</div>
+
+      <div class="unit">
+        <div class="number" id="hours">00</div>
+        <div class="label">HOURS</div>
+      </div>
+
+      <div class="colon">:</div>
+
+      <div class="unit">
+        <div class="number" id="minutes">00</div>
+        <div class="label">MINUTES</div>
+      </div>
+
+      <div class="colon">:</div>
+
+      <div class="unit">
+        <div class="number" id="seconds">00</div>
+        <div class="label">SECONDS</div>
+      </div>
+
+    </div>
+
   </div>
-</div>
 
-<div class="card">
-  <h2>Stream Designer</h2>
-
-  <label>Stream Title</label>
-  <input id="title" value="NOX LIVE">
-
-  <label>Subtitle</label>
-  <input id="subtitle" value="STREAM STARTING SOON">
-
-  <label>Subscriber Count</label>
-  <input id="subs" type="number" value="30" min="0">
-
-  <label>Countdown (minutes)</label>
-  <input id="minutes" type="number" value="10" min="1">
-
-  <button class="secondary" onclick="updatePreview()">
-    UPDATE PREVIEW
-  </button>
-</div>
-
-<div class="card">
-  <h2>Broadcast Control</h2>
-
-  <p>Stream Status: <strong id="status">Offline</strong></p>
-
-  <button class="start" onclick="startStream()">
-    START PREVIEW
-  </button>
-
-  <button class="stop" onclick="stopStream()">
-    STOP PREVIEW
-  </button>
-
-  <p class="status" id="message">
-    Ready to configure.
-  </p>
-</div>
-
-<div class="card">
-  <h2>YouTube Integration</h2>
-
-  <p>Connect your YouTube broadcast through a secure cloud streaming service.</p>
-
-  <p style="margin-top:12px;color:#a78bfa">
-    Broadcasting integration: Not connected
-  </p>
-
-  <p style="margin-top:12px;color:#aaa;font-size:13px">
-    Never enter your YouTube stream key into this public webpage.
-  </p>
-</div>
-
-<footer>
-  NOX LIVE © 2026 | CLOUD STREAMING DASHBOARD
-</footer>
+  <div class="bottom">
+    MARVEL COUNTDOWN • SECRET WARS
+  </div>
 
 </div>
 
 <script>
-let countdown;
-let remaining = 0;
-let running = false;
 
-function updatePreview() {
-  document.getElementById("previewTitle").textContent =
-    document.getElementById("title").value;
+const target = new Date(
+  "2027-12-17T00:00:00+05:30"
+);
 
-  document.getElementById("previewText").textContent =
-    document.getElementById("subtitle").value;
+function updateCountdown() {
 
-  document.getElementById("previewSubs").textContent =
-    document.getElementById("subs").value;
+  const now = new Date();
 
-  document.getElementById("message").textContent =
-    "Preview updated successfully!";
-}
+  if (now >= target) {
+    ["months","days","hours","minutes","seconds"]
+      .forEach(id => {
+        document.getElementById(id).textContent = "00";
+      });
+    return;
+  }
 
-function showTimer() {
-  let h = Math.floor(remaining / 3600);
-  let m = Math.floor((remaining % 3600) / 60);
-  let s = remaining % 60;
+  let cursor = new Date(now);
+  let months = 0;
 
-  document.getElementById("timer").textContent =
-    [h,m,s].map(x => String(x).padStart(2,"0")).join(" : ");
-}
+  while (true) {
+    let next = new Date(cursor);
+    next.setMonth(next.getMonth() + 1);
 
-function startStream() {
-  if (running) return;
-
-  updatePreview();
-
-  remaining = Math.max(
-    1,
-    Number(document.getElementById("minutes").value)
-  ) * 60;
-
-  running = true;
-
-  document.getElementById("status").textContent = "Preview Running";
-  document.getElementById("liveBadge").textContent = "● PREVIEW";
-  document.getElementById("previewLive").textContent = "● PREVIEW";
-  document.getElementById("message").textContent =
-    "Local countdown preview running.";
-
-  showTimer();
-
-  countdown = setInterval(() => {
-    remaining--;
-    showTimer();
-
-    if (remaining <= 0) {
-      stopStream();
-      document.getElementById("message").textContent =
-        "Countdown completed!";
+    if (next <= target && next > cursor) {
+      cursor = next;
+      months++;
+    } else {
+      break;
     }
-  },1000);
+  }
+
+  let remaining = target - cursor;
+
+  const days = Math.floor(remaining / 86400000);
+  remaining %= 86400000;
+
+  const hours = Math.floor(remaining / 3600000);
+  remaining %= 3600000;
+
+  const minutes = Math.floor(remaining / 60000);
+  remaining %= 60000;
+
+  const seconds = Math.floor(remaining / 1000);
+
+  const pad = n => String(n).padStart(2, "0");
+
+  document.getElementById("months").textContent = pad(months);
+  document.getElementById("days").textContent = pad(days);
+  document.getElementById("hours").textContent = pad(hours);
+  document.getElementById("minutes").textContent = pad(minutes);
+  document.getElementById("seconds").textContent = pad(seconds);
 }
 
-function stopStream() {
-  clearInterval(countdown);
-  running = false;
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
-  document.getElementById("status").textContent = "Offline";
-  document.getElementById("liveBadge").textContent = "● OFFLINE";
-  document.getElementById("previewLive").textContent = "● OFFLINE";
-  document.getElementById("message").textContent =
-    "Preview stopped.";
-}
 </script>
 
 </body>
