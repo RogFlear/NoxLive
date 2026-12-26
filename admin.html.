@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOX LIVE | Admin Panel</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080a14;
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  padding: 25px 0;
+  border-bottom: 1px solid #292d45;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #a78bfa;
+  font-size: 28px;
+}
+
+header p {
+  color: #888;
+  margin-top: 8px;
+}
+
+.card {
+  background: #15182a;
+  border: 1px solid #292d45;
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #c4b5fd;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #aaa;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  background: #090c18;
+  border: 1px solid #343955;
+  border-radius: 8px;
+  color: white;
+}
+
+button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 5px 0 0;
+}
+
+.primary {
+  background: #8056e8;
+  color: white;
+}
+
+.danger {
+  background: #d92345;
+  color: white;
+}
+
+.secondary {
+  background: #292d45;
+  color: white;
+}
+
+.status {
+  color: #fbbf24;
+  margin-top: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media(max-width:500px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>NOX LIVE CONTROL</h1>
+  <p>Avengers: Secret Wars Broadcasting Dashboard</p>
+</header>
+
+<div class="card" id="login">
+  <h2>Administrator Login</h2>
+
+  <label>Username</label>
+  <input id="username" placeholder="Admin username">
+
+  <label>Password</label>
+  <input id="password" type="password"
+         placeholder="Admin password">
+
+  <button class="primary" onclick="login()">
+    LOGIN
+  </button>
+
+  <p class="status" id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+
+  <div class="card">
+    <h2>Broadcast Status</h2>
+    <p id="streamStatus">Offline</p>
+
+    <button class="primary" onclick="broadcast('start')">
+      START STREAM
+    </button>
+
+    <button class="danger" onclick="broadcast('stop')">
+      STOP STREAM
+    </button>
+
+    <p class="status" id="streamMessage">
+      Broadcasting service not connected.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Countdown Settings</h2>
+
+    <label>Target Date</label>
+    <input type="datetime-local" id="targetDate">
+
+    <button class="primary" onclick="saveDate()">
+      SAVE COUNTDOWN DATE
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Subscriber Counter</h2>
+
+    <input type="number" id="subscribers"
+           min="0" value="30">
+
+    <button class="primary" onclick="saveSubs()">
+      SAVE SUBSCRIBERS
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Music Settings</h2>
+
+    <p>Background music: Not connected</p>
+
+    <button class="secondary" onclick="musicMessage()">
+      MUSIC SETTINGS
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Website Preview</h2>
+
+    <button class="primary"
+      onclick="window.open('./index.html','_blank')">
+      OPEN LIVESTREAM DESIGN
+    </button>
+  </div>
+
+  <button class="danger" onclick="logout()">
+    LOGOUT
+  </button>
+
+</div>
+
+</div>
+
+<script>
+
+// Temporary demonstration login.
+// Real server-side authentication will be added later.
+
+function login() {
+  document.getElementById("loginMessage").textContent =
+    "Authentication backend is not configured yet.";
+}
+
+function broadcast(action) {
+  document.getElementById("streamMessage").textContent =
+    "Cloud broadcasting backend is not connected yet.";
+}
+
+function saveDate() {
+  const date = document.getElementById("targetDate").value;
+
+  if (!date) return alert("Select a date first!");
+
+  localStorage.setItem("avengersTargetDate", date);
+  alert("Countdown date saved on this browser!");
+}
+
+function saveSubs() {
+  const value = document.getElementById("subscribers").value;
+
+  localStorage.setItem("avengersSubscribers", value);
+  alert("Subscriber count saved on this browser!");
+}
+
+function musicMessage() {
+  alert("Music integration will be added later.");
+}
+
+function logout() {
+  location.reload();
+}
+
+document.getElementById("targetDate").value =
+  localStorage.getItem("avengersTargetDate") ||
+  "2027-12-17T00:00";
+
+document.getElementById("subscribers").value =
+  localStorage.getItem("avengersSubscribers") || 30;
+
+</script>
+
+</body>
+</html>
