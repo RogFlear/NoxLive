@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOX LIVE</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#080b20,#171044,#080b20);
+  color: white;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 25px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  color: #a78bfa;
+  letter-spacing: 2px;
+}
+
+.badge {
+  background: #e11d48;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(15px);
+}
+
+h2 {
+  color: #c4b5fd;
+  margin-bottom: 18px;
+}
+
+.preview {
+  min-height: 300px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#180d39,#31146b,#080b20);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.live {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: red;
+  padding: 7px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+
+.preview h1 {
+  font-size: 35px;
+  margin-bottom: 25px;
+}
+
+.timer {
+  font-size: clamp(25px,6vw,43px);
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.subscribers {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  font-size: 13px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #c4b5fd;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #51417e;
+  background: #111027;
+  color: white;
+  outline: none;
+}
+
+button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.start {
+  background: #8b5cf6;
+  color: white;
+}
+
+.stop {
+  background: #e11d48;
+  color: white;
+  margin-left: 8px;
+}
+
+.secondary {
+  background: #282044;
+  color: white;
+}
+
+.status {
+  color: #fbbf24;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width:500px) {
+  body { padding: 12px; }
+  .preview { min-height: 260px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">NOX LIVE</div>
+  <div class="badge" id="liveBadge">● OFFLINE</div>
+</header>
+
+<div class="card">
+  <h2>Stream Preview</h2>
+
+  <div class="preview" id="preview">
+    <div class="live" id="previewLive">● OFFLINE</div>
+
+    <div class="subscribers">
+      <span id="previewSubs">30</span><br>
+      SUBSCRIBERS
+    </div>
+
+    <h1 id="previewTitle">NOX LIVE</h1>
+
+    <div class="timer" id="timer">
+      00 : 00 : 00
+    </div>
+
+    <p id="previewText">STREAM STARTING SOON</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Stream Designer</h2>
+
+  <label>Stream Title</label>
+  <input id="title" value="NOX LIVE">
+
+  <label>Subtitle</label>
+  <input id="subtitle" value="STREAM STARTING SOON">
+
+  <label>Subscriber Count</label>
+  <input id="subs" type="number" value="30" min="0">
+
+  <label>Countdown (minutes)</label>
+  <input id="minutes" type="number" value="10" min="1">
+
+  <button class="secondary" onclick="updatePreview()">
+    UPDATE PREVIEW
+  </button>
+</div>
+
+<div class="card">
+  <h2>Broadcast Control</h2>
+
+  <p>Stream Status: <strong id="status">Offline</strong></p>
+
+  <button class="start" onclick="startStream()">
+    START PREVIEW
+  </button>
+
+  <button class="stop" onclick="stopStream()">
+    STOP PREVIEW
+  </button>
+
+  <p class="status" id="message">
+    Ready to configure.
+  </p>
+</div>
+
+<div class="card">
+  <h2>YouTube Integration</h2>
+
+  <p>Connect your YouTube broadcast through a secure cloud streaming service.</p>
+
+  <p style="margin-top:12px;color:#a78bfa">
+    Broadcasting integration: Not connected
+  </p>
+
+  <p style="margin-top:12px;color:#aaa;font-size:13px">
+    Never enter your YouTube stream key into this public webpage.
+  </p>
+</div>
+
+<footer>
+  NOX LIVE © 2026 | CLOUD STREAMING DASHBOARD
+</footer>
+
+</div>
+
+<script>
+let countdown;
+let remaining = 0;
+let running = false;
+
+function updatePreview() {
+  document.getElementById("previewTitle").textContent =
+    document.getElementById("title").value;
+
+  document.getElementById("previewText").textContent =
+    document.getElementById("subtitle").value;
+
+  document.getElementById("previewSubs").textContent =
+    document.getElementById("subs").value;
+
+  document.getElementById("message").textContent =
+    "Preview updated successfully!";
+}
+
+function showTimer() {
+  let h = Math.floor(remaining / 3600);
+  let m = Math.floor((remaining % 3600) / 60);
+  let s = remaining % 60;
+
+  document.getElementById("timer").textContent =
+    [h,m,s].map(x => String(x).padStart(2,"0")).join(" : ");
+}
+
+function startStream() {
+  if (running) return;
+
+  updatePreview();
+
+  remaining = Math.max(
+    1,
+    Number(document.getElementById("minutes").value)
+  ) * 60;
+
+  running = true;
+
+  document.getElementById("status").textContent = "Preview Running";
+  document.getElementById("liveBadge").textContent = "● PREVIEW";
+  document.getElementById("previewLive").textContent = "● PREVIEW";
+  document.getElementById("message").textContent =
+    "Local countdown preview running.";
+
+  showTimer();
+
+  countdown = setInterval(() => {
+    remaining--;
+    showTimer();
+
+    if (remaining <= 0) {
+      stopStream();
+      document.getElementById("message").textContent =
+        "Countdown completed!";
+    }
+  },1000);
+}
+
+function stopStream() {
+  clearInterval(countdown);
+  running = false;
+
+  document.getElementById("status").textContent = "Offline";
+  document.getElementById("liveBadge").textContent = "● OFFLINE";
+  document.getElementById("previewLive").textContent = "● OFFLINE";
+  document.getElementById("message").textContent =
+    "Preview stopped.";
+}
+</script>
+
+</body>
+</html>
